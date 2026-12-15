@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一账知微 · 小微智慧财税中枢 | 项目招募</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#0a1220;
+    --deep:#050a15;
+    --cyan:#3ed2ff;
+    --cyan-dim:#1d8fb8;
+    --txt:#e8f1fb;
+    --txt-2:#9fb4cc;
+    --card:rgba(255,255,255,.055);
+    --line:rgba(120,190,255,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--deep);
+    color:var(--txt);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;background:
+    radial-gradient(120% 60% at 50% 0%, #12345c 0%, #091a30 38%, #050a15 100%);}
+  /* ---------- 首屏 ---------- */
+  .hero{position:relative;overflow:hidden}
+  .hero img{display:block;width:100%;height:auto}
+  .hero-mask{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(5,10,21,.15) 0%,rgba(5,10,21,0) 40%,rgba(5,10,21,.55) 78%,#050a15 100%);}
+  .hero-tag{position:absolute;left:0;right:0;bottom:60px;text-align:center;padding:0 22px}
+  .hero-tag .pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);
+    border-radius:999px;font-size:12px;letter-spacing:.12em;color:#bfe4ff;background:rgba(10,30,50,.5);backdrop-filter:blur(6px)}
+  .hero-tag .sub{display:block;margin-top:12px;font-size:13px;letter-spacing:.28em;color:#8fb6d6}
+  main{padding:8px 20px 56px}
+  /* ---------- 章节 ---------- */
+  section{margin-top:38px}
+  .h{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+  .h .star{color:#ffd75e;font-size:19px;line-height:1}
+  .h h2{margin:0;font-family:"Noto Serif SC",serif;font-weight:700;font-size:21px;letter-spacing:.04em;color:#fff}
+  .h .en{font-size:10px;letter-spacing:.22em;color:#5f819f;text-transform:uppercase;margin-left:2px;padding-top:5px}
+  p{margin:0 0 14px;font-size:15px;color:var(--txt);text-align:justify;text-wrap:pretty}
+  .nb{white-space:nowrap}
+  .dim{color:var(--txt-2);font-size:13.5px}
+  /* ---------- 岗位 ---------- */
+  .job{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:12px;
+    background:var(--card);position:relative}
+  .job .no{position:absolute;right:14px;top:10px;font-family:"Noto Serif SC",serif;font-size:34px;font-weight:900;
+    color:rgba(62,210,255,.13);line-height:1}
+  .job h3{margin:0 0 6px;font-size:16px;font-weight:700;color:#eaf6ff;letter-spacing:.02em}
+  .job h3 em{font-style:normal;font-size:11px;font-weight:500;color:#7fd9ff;border:1px solid rgba(62,210,255,.35);
+    border-radius:6px;padding:1px 6px;margin-left:7px;vertical-align:2px}
+  .job .meta{font-size:12.5px;color:var(--txt-2);margin-bottom:8px}
+  .job ul{margin:0;padding-left:16px}
+  .job li{font-size:14px;color:var(--txt);margin:3px 0}
+  /* ---------- 团队 ---------- */
+  .team{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid rgba(120,190,255,.1)}
+  .row:last-child{border-bottom:none}
+  .av{width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px;color:#9fe6ff;
+    background:linear-gradient(160deg,rgba(62,210,255,.22),rgba(20,60,110,.5));border:1px solid rgba(120,200,255,.22)}
+  .who{flex:1;min-width:0}
+  .who .nm{display:block;font-size:15px;font-weight:700;color:#f2f9ff;letter-spacing:.03em}
+  .who .cls{display:block;font-size:11.5px;color:#7c9ab6;margin-top:1px;letter-spacing:0;white-space:nowrap}
+  .duty{font-size:12px;color:#8ee4ff;white-space:nowrap;border:1px solid rgba(62,210,255,.28);
+    border-radius:999px;padding:3px 10px;background:rgba(30,120,180,.16)}
+  /* ---------- 指导教师 ---------- */
+  .advisor{border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:
+    linear-gradient(180deg,rgba(40,120,190,.16),rgba(255,255,255,.03))}
+  .advisor .top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+  .advisor .nm{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;color:#fff}
+  .advisor .role{font-size:12.5px;color:#8fb6d6}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
+  .tags span{font-size:11.5px;color:#bfe4ff;border:1px solid rgba(120,200,255,.25);border-radius:6px;
+    padding:2px 8px;background:rgba(30,120,180,.14)}
+  .advisor p{font-size:14px;margin:0;color:#dbe9f7}
+  /* ---------- 时间地点 ---------- */
+  .when{border-left:2px solid var(--cyan-dim);padding:2px 0 2px 14px}
+  .when .big{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:.03em}
+  .when .loc{font-size:13.5px;color:var(--txt-2);margin-top:4px}
+  /* ---------- 联系 ---------- */
+  .contact{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+  .cc{border:1px solid var(--line);border-radius:12px;padding:13px 16px;background:var(--card);
+      text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .cc .k{flex:0 0 auto;font-size:11px;letter-spacing:.14em;color:#6d8ba6}
+  .cc .v{font-size:14.5px;color:#eaf6ff;white-space:nowrap;letter-spacing:.01em}
+  .cc .v em{font-style:normal;color:#5f819f;padding:0 5px}
+  @media(max-width:360px){ .cc .v{font-size:13px} .cc .k{letter-spacing:.10em} }
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid rgba(120,190,255,.12);text-align:center}
+  footer span{display:block;font-size:11.5px;color:#5f819f;letter-spacing:.08em;line-height:2}
+  @media(max-width:380px){
+    .row{gap:9px}
+    .duty{font-size:11.5px;padding:2px 8px}
+  }
+  /* ---------- 原型演示（沙盘式小应用） ---------- */
+  .demo-lead{font-size:13px;color:var(--txt-2);margin:-4px 0 12px;line-height:1.75}
+  .pd-frame{border:1px solid rgba(120,190,255,.22);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(17,40,68,.95) 0%,rgba(8,18,32,.96) 100%);
+    box-shadow:0 24px 48px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)}
+  .pd-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:rgba(9,24,42,.72);
+    border-bottom:1px solid rgba(120,190,255,.12)}
+  .pd-logo{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif SC",serif;font-weight:700;font-size:12px;color:#04121f;
+    background:linear-gradient(160deg,#8fe9ff,#27a9d8)}
+  .pd-app{font-size:13.5px;font-weight:700;color:#eaf6ff;letter-spacing:.02em}
+  .pd-ver{font-size:10px;color:#7c9ab6;border:1px solid rgba(120,190,255,.2);border-radius:20px;padding:1px 7px}
+  .pd-live{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:10.5px;color:#ffd75e;letter-spacing:.06em}
+  .pd-live i{width:6px;height:6px;border-radius:50%;background:#ffd75e;box-shadow:0 0 0 3px rgba(255,215,94,.14);
+    animation:pdPulse 1.9s infinite}
+  @keyframes pdPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+  .pd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 14px 0}
+  .pd-tab{border:1px solid rgba(120,190,255,.16);background:rgba(255,255,255,.03);color:#9fb4cc;
+    font-size:12.5px;font-family:inherit;padding:8px 2px;border-radius:10px;cursor:pointer;
+    transition:background .25s,color .25s,border-color .25s,box-shadow .25s;white-space:nowrap}
+  .pd-tab.on{color:#04121f;font-weight:700;border-color:transparent;
+    background:linear-gradient(160deg,#93eaff,#2fb6e0);box-shadow:0 8px 18px -10px rgba(62,210,255,.9)}
+  .pd-pane{display:none;padding:14px}
+  .pd-pane.on{display:block;animation:pdIn .34s ease both}
+  @keyframes pdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .pd-lead{font-size:12.5px;color:#9fb4cc;margin-bottom:10px}
+  .pd-srcs{display:grid;gap:8px;margin-bottom:12px}
+  .pd-src{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;
+    border:1px dashed rgba(120,190,255,.28);background:rgba(255,255,255,.02);
+    transition:border-color .3s,background .3s,transform .3s}
+  .pd-src.on{border-style:solid;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.07);transform:translateX(2px)}
+  .pd-sico{flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif SC",serif;font-weight:700;font-size:12px;color:#9fe6ff;
+    background:linear-gradient(160deg,rgba(62,210,255,.2),rgba(20,60,110,.55));border:1px solid rgba(120,200,255,.22);
+    transition:.3s}
+  .pd-sinfo{flex:1;min-width:0}
+  .pd-sname{display:block;font-size:13px;font-weight:600;color:#eaf6ff}
+  .pd-sdesc{display:block;font-size:10.5px;color:#6d8ba6;margin-top:1px}
+  .pd-sstate{flex:0 0 auto;font-size:10.5px;color:#7c9ab6;border-radius:20px;padding:2px 9px;
+    background:rgba(255,255,255,.05);transition:.3s}
+  .pd-src.on .pd-sstate{color:#4fe0a8;background:rgba(52,211,153,.15)}
+  .pd-src.on .pd-sico{color:#8ff0c8;border-color:rgba(52,211,153,.35);
+    background:linear-gradient(160deg,rgba(52,211,153,.22),rgba(14,66,58,.55))}
+  .pd-actions{display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+  .pd-btn{padding:11px 6px;border-radius:11px;border:1px solid transparent;font-size:12.5px;
+    font-family:inherit;cursor:pointer;transition:.2s;line-height:1.3}
+  .pd-btn:active{transform:scale(.98)}
+  .pd-btn.ghost{background:rgba(255,255,255,.045);border-color:rgba(120,190,255,.24);color:#cfe6f7}
+  .pd-btn.ghost:disabled{color:#5f819f;border-color:rgba(120,190,255,.12)}
+  .pd-btn.main{background:linear-gradient(160deg,#93eaff,#2fb6e0);color:#04121f;font-weight:700}
+  .pd-btn.main:disabled{background:rgba(255,255,255,.06);color:#5f819f;border-color:rgba(120,190,255,.14);cursor:not-allowed}
+  .pd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .pd-chip{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid}
+  .pd-chip.c{color:#7fe3ff;border-color:rgba(62,210,255,.3);background:rgba(62,210,255,.1)}
+  .pd-chip.r{color:#ff9b9b;border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.1)}
+  .pd-chip.g{color:#4fe0a8;border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.1)}
+  .pd-fact{border:1px solid rgba(120,190,255,.16);border-radius:13px;background:rgba(255,255,255,.028);
+    margin-bottom:8px;overflow:hidden}
+  .pd-fhead{display:flex;align-items:center;gap:6px;padding:9px 12px;flex-wrap:wrap;
+    border-bottom:1px solid rgba(120,190,255,.1)}
+  .pd-ftitle{font-size:12.5px;font-weight:700;color:#eaf6ff}
+  .pd-fid{font-size:9.5px;color:#6d8ba6;border:1px solid rgba(120,190,255,.16);border-radius:5px;padding:0 5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .pd-badge{margin-left:auto;font-size:10px;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap}
+  .pd-badge.ok{color:#4fe0a8;background:rgba(52,211,153,.13)}
+  .pd-badge.warn{color:#ffb066;background:rgba(255,150,60,.13)}
+  .pd-badge.done{color:#7fe3ff;background:rgba(62,210,255,.13)}
+  .pd-flow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:7px 12px;
+    border-bottom:1px solid rgba(120,190,255,.07)}
+  .pd-dot{flex:0 0 6px;width:6px;height:6px;border-radius:50%;transform:translateY(-2px)}
+  .pd-dot.g{background:#34d399;box-shadow:0 0 6px rgba(52,211,153,.65)}
+  .pd-dot.y{background:#f0b429;box-shadow:0 0 6px rgba(240,180,41,.55)}
+  .pd-dot.r{background:#ff6b6b;box-shadow:0 0 6px rgba(255,107,107,.55)}
+  .pd-fsrc{flex:0 0 66px;font-size:12px;color:#9fb4cc}
+  .pd-famt{margin-left:auto;font-size:12.5px;font-weight:600;color:#eaf6ff;font-variant-numeric:tabular-nums}
+  .pd-fnote{flex:0 0 100%;padding-left:12px;margin-top:1px;font-size:10.5px;color:#6d8ba6}
+  .pd-flags{padding:8px 12px;background:rgba(6,16,30,.5);border-top:1px solid rgba(120,190,255,.1)}
+  .pd-flag{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;color:#a9c0d6;line-height:1.7}
+  .pd-flag+.pd-flag{margin-top:3px}
+  .pd-tag{flex:0 0 auto;font-size:9.5px;font-weight:700;border-radius:5px;padding:0 5px;margin-top:3px}
+  .pd-tag.g{color:#4fe0a8;background:rgba(52,211,153,.14)}
+  .pd-tag.y{color:#f0b429;background:rgba(240,180,41,.14)}
+  .pd-tag.r{color:#ff8f8f;background:rgba(255,107,107,.14)}
+  .pd-review{display:block;width:calc(100% - 24px);margin:8px 12px 11px;padding:8px;border-radius:9px;
+    border:1px solid rgba(62,210,255,.42);background:rgba(62,210,255,.1);color:#8fe9ff;
+    font-size:11.5px;font-family:inherit;cursor:pointer}
+  .pd-done-note{display:block;margin:8px 12px 11px;padding:7px 10px;border-radius:9px;font-size:11px;
+    color:#8fe9ff;background:rgba(62,210,255,.1);line-height:1.7}
+  .pd-empty{border:1px dashed rgba(120,190,255,.26);border-radius:12px;padding:22px 14px;text-align:center;
+    font-size:12px;color:#7c9ab6;line-height:1.9}
+  .pd-sl{margin-bottom:13px}
+  .pd-sl-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;
+    color:#9fb4cc;margin-bottom:4px}
+  .pd-sl-top b{font-size:13px;color:#8fe9ff;font-variant-numeric:tabular-nums}
+  .pd-range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;
+    background:rgba(120,190,255,.18);outline:none;margin:6px 0}
+  .pd-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+    background:#8fe9ff;border:2px solid #06182b;box-shadow:0 0 0 3px rgba(62,210,255,.22);cursor:pointer}
+  .pd-range::-moz-range-thumb{width:14px;height:14px;border:2px solid #06182b;border-radius:50%;
+    background:#8fe9ff;cursor:pointer}
+  .pd-track{position:relative;height:9px;border-radius:6px;background:rgba(120,190,255,.14);margin:6px 0 4px}
+  .pd-fill{height:100%;border-radius:6px;transition:width .18s;
+    background:linear-gradient(90deg,#3ed2ff,#93eaff)}
+  .pd-fill.over{background:linear-gradient(90deg,#ffa059,#ff6b6b)}
+  .pd-mark{position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;background:rgba(255,215,94,.85);border-radius:2px}
+  .pd-scale{display:flex;justify-content:space-between;font-size:9.5px;color:#5f819f}
+  .pd-alert{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:11.5px;line-height:1.75;border:1px solid}
+  .pd-alert.g{color:#5fe3b0;border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.09)}
+  .pd-alert.y{color:#f3c463;border-color:rgba(240,180,41,.28);background:rgba(240,180,41,.09)}
+  .pd-alert.r{color:#ff9b9b;border-color:rgba(255,107,107,.28);background:rgba(255,107,107,.09)}
+  .pd-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+  .pd-metric{border:1px solid rgba(120,190,255,.14);border-radius:11px;padding:8px 11px;
+    background:rgba(255,255,255,.028)}
+  .pd-metric .k{display:block;font-size:10px;color:#7c9ab6}
+  .pd-metric .v{display:block;font-size:15px;font-weight:700;color:#eaf6ff;margin-top:1px;
+    font-variant-numeric:tabular-nums}
+  .pd-metric .v.red{color:#ff8f8f}
+  .pd-metric .v.green{color:#4fe0a8}
+  .pd-foot{padding:9px 14px;font-size:10px;line-height:1.75;color:#5f819f;
+    background:rgba(5,13,24,.6);border-top:1px solid rgba(120,190,255,.1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 首屏 ===== -->
+  <div class="hero">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TniTbVMIWodmGyxG9L7cFzSinQf" alt="一账知微 主视觉">
+    <div class="hero-mask"></div>
+    <div class="hero-tag">
+      <span class="pill">第七届大学生双创双选会 · 创新训练项目</span>
+      <span class="sub">POSITIONS OPEN · 3</span>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ===== 项目介绍 ===== -->
+    <section id="intro">
+      <div class="h"><span class="star">★</span><h2>项目介绍</h2><span class="en">About</span></div>
+      <p>一账知微是重财创新创业训练计划预孵化项目，由学生团队自营，做小微企业的智慧财税中枢。项目不重复建设财税一体化系统，也不做票据识别，而是补齐企业侧数据同源这一中间层：把银行流水、数电发票、内部凭证与纳税申报表四路数据统一接入，经字段映射与口径校准还原为同一条“业务事实”，再向外输出合规数据准备、同源比对与经营推演三类结果。</p>
+      <p>系统由多源归集、同源引擎、财税智能体、合规数据资产与经营沙盘五层构成，创新点为数据同源、政策反向推演与数字沙盘推演三处；AI 只参与异常识别与依据解释，结论全程留痕，人工终审。项目目前已进入原型打磨阶段，尚未上线运营。</p>
+    </section>
+
+    <!-- ===== 招聘要求 ===== -->
+    <section id="jobs">
+      <div class="h"><span class="star">★</span><h2>招聘要求</h2><span class="en">Open Roles</span></div>
+
+      <div class="job">
+        <span class="no">01</span>
+        <h3>工程师<em>1 名</em></h3>
+        <ul>
+          <li>掌握 Python 语言、Java 语言</li>
+          <li>能独立做出可运行原型</li>
+          <li>会用 AI coding</li>
+          <li>懂前端</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <span class="no">02</span>
+        <h3>设计师<em>1 名</em></h3>
+        <ul>
+          <li>擅长 PPT 设计美化</li>
+          <li>熟悉文案策划</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <span class="no">03</span>
+        <h3>运营师<em>1 名</em></h3>
+        <ul>
+          <li>有市场合作、资源对接经验</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 团队成员 ===== -->
+    <section id="team">
+      <div class="h"><span class="star">★</span><h2>团队成员</h2><span class="en">Team</span></div>
+      <div class="team">
+        <div class="row"><span class="av">田</span><div class="who"><span class="nm">田镜松</span><span class="cls">会计学院 · 26财务三班</span></div><span class="duty">财务战略</span></div>
+        <div class="row"><span class="av">李</span><div class="who"><span class="nm">李诗琪</span><span class="cls">会计学院 · 26会计二班</span></div><span class="duty">财税规则</span></div>
+        <div class="row"><span class="av">姜</span><div class="who"><span class="nm">姜宜辰</span><span class="cls">会计学院 · 26会计四班</span></div><span class="duty">产品技术</span></div>
+        <div class="row"><span class="av">谢</span><div class="who"><span class="nm">谢婷轩</span><span class="cls">经济学院 · 26经统二班</span></div><span class="duty">市场运营</span></div>
+        <div class="row"><span class="av">赵</span><div class="who"><span class="nm">赵贾艺奇</span><span class="cls">金融学院 · 26金融四班</span></div><span class="duty">数据合规</span></div>
+      </div>
+    </section>
+
+    <!-- ===== 指导教师 ===== -->
+    <section id="advisor">
+      <div class="h"><span class="star">★</span><h2>指导教师</h2><span class="en">Advisor</span></div>
+      <div class="advisor">
+        <div class="top"><span class="nm">符晓</span><span class="role">新媒体艺术学院 · 专职教师</span></div>
+        <div class="tags">
+          <span>香港大学在读博士</span><span>中国社会科学院大学硕士</span><span>高级工程师</span><span>技术经纪人</span><span>职业指导师</span>
+        </div>
+        <p>2017—2023 年先后在百度、金山、腾讯任产品经理，从事产品策划、项目管理；2023 年起从教应用型本科高校，曾指导学生获中国国际大学生创新大赛国家级铜奖。</p>
+      </div>
+    </section>
+
+    <!-- ===== 联系方式 ===== -->
+    <section id="contact">
+      <div class="h"><span class="star">★</span><h2>联系方式</h2><span class="en">Contact</span></div>
+      <div class="contact">
+        <a class="cc" href="#contact"><span class="k">QQ</span><span class="v">170013702<em>/</em>1070748750</span></a>
+        <a class="cc" href="mailto:jasontim8@dingtalk.com"><span class="k">EMAIL</span><span class="v">jasontim8@dingtalk.com</span></a>
+      </div>
+    </section>
+
+
+    <!-- ===== 原型演示 ===== -->
+    <section id="demo">
+      <div class="h"><span class="star">★</span><h2>原型演示</h2><span class="en">Demo</span></div>
+      <p class="demo-lead">点着玩：把一笔生意从四张表归成一条业务事实，再反过来推演税费与现金流。全部为内置示例数据。</p>
+
+      <div class="pd-frame">
+        <div class="pd-bar">
+          <span class="pd-logo">账</span>
+          <span class="pd-app">一账知微</span>
+          <span class="pd-ver">原型 v0.1</span>
+          <span class="pd-live"><i></i>DEMO</span>
+        </div>
+
+        <div class="pd-tabs">
+          <button class="pd-tab on" type="button" data-go="1">① 归集</button>
+          <button class="pd-tab" type="button" data-go="2">② 对账</button>
+          <button class="pd-tab" type="button" data-go="3">③ 推演</button>
+        </div>
+
+        <!-- 面板 1：归集 -->
+        <div class="pd-pane on" data-pane="1">
+          <div class="pd-lead">同一笔生意，散落在四个地方，口径各不相同。</div>
+          <div class="pd-srcs">
+            <div class="pd-src"><span class="pd-sico">银</span><span class="pd-sinfo"><span class="pd-sname">银行流水</span><span class="pd-sdesc">资金收付口径</span></span><span class="pd-sstate">未载入</span></div>
+            <div class="pd-src"><span class="pd-sico">票</span><span class="pd-sinfo"><span class="pd-sname">数电发票</span><span class="pd-sdesc">开票时点口径</span></span><span class="pd-sstate">未载入</span></div>
+            <div class="pd-src"><span class="pd-sico">凭</span><span class="pd-sinfo"><span class="pd-sname">内部凭证</span><span class="pd-sdesc">自制台账口径</span></span><span class="pd-sstate">未载入</span></div>
+            <div class="pd-src"><span class="pd-sico">报</span><span class="pd-sinfo"><span class="pd-sname">纳税申报表</span><span class="pd-sdesc">税法义务口径</span></span><span class="pd-sstate">未载入</span></div>
+          </div>
+          <div class="pd-actions">
+            <button class="pd-btn ghost" type="button" id="pd-load">载入示例数据</button>
+            <button class="pd-btn main" type="button" id="pd-merge" disabled>⚡ 一键同源</button>
+          </div>
+        </div>
+
+        <!-- 面板 2：对账 -->
+        <div class="pd-pane" data-pane="2">
+          <div class="pd-chips" id="pd-chips"></div>
+          <div id="pd-facts">
+            <div class="pd-empty">还没有结果。<br>回到「① 归集」载入示例数据，点「⚡ 一键同源」。</div>
+          </div>
+        </div>
+
+        <!-- 面板 3：推演 -->
+        <div class="pd-pane" data-pane="3">
+          <div class="pd-lead">拖动滑块，系统反向提醒你哪一步会踩线。</div>
+          <div class="pd-sl">
+            <div class="pd-sl-top"><span>本月销售额（不含税）</span><b id="pd-sales-v">80,000 元</b></div>
+            <input class="pd-range" type="range" id="pd-sales" min="0" max="200000" step="5000" value="80000">
+          </div>
+          <div class="pd-sl">
+            <div class="pd-sl-top"><span>本月采购与成本</span><b id="pd-cost-v">50,000 元</b></div>
+            <input class="pd-range" type="range" id="pd-cost" min="0" max="150000" step="5000" value="50000">
+          </div>
+          <div class="pd-track"><div class="pd-fill" id="pd-fill"></div><div class="pd-mark"></div></div>
+          <div class="pd-scale"><span>0</span><span>10 万 · 免税线</span><span>20 万</span></div>
+          <div class="pd-alert g" id="pd-alert"></div>
+          <div class="pd-metrics">
+            <div class="pd-metric"><span class="k">增值税（示意）</span><span class="v" id="pd-vat">0 元</span></div>
+            <div class="pd-metric"><span class="k">附加税费（示意）</span><span class="v" id="pd-sur">0 元</span></div>
+            <div class="pd-metric"><span class="k">所得税预缴（示意）</span><span class="v" id="pd-iit">0 元</span></div>
+            <div class="pd-metric"><span class="k">当月净现金流</span><span class="v" id="pd-cash">0 元</span></div>
+          </div>
+        </div>
+
+        <div class="pd-foot">全部为虚构样本数据，不连接任何真实系统；AI 只做识别与解释，结论留痕、人工终审。税费为简化示意，不构成税务建议。</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>一账知微 · 小微智慧财税中枢</span>
+      <span>重庆财经学院第七届大学生双创双选会</span>
+    </footer>
+
+  </main>
+</div>
+<script>
+(function(){
+  /* ===== 示例数据（虚构，对应路演案例） ===== */
+  var FACTS = [
+    { id:"BF-0302", title:"采购 · 进货一批", ok:true,
+      flows:[{s:"银行流水",a:-8000,st:"g",note:"3/2 付款 8,000"},
+             {s:"数电发票",a:8000,st:"y",note:"3/5 开票，晚 3 天"},
+             {s:"内部凭证",a:8000,st:"g",note:"3/6 入账，附件齐全"},
+             {s:"纳税申报",a:8000,st:"g",note:"3 月属期已归集"}],
+      flags:[{t:"g",txt:"四流指向同一笔业务，金额一致"},
+             {t:"y",txt:"时点差异：付款与开票相隔 3 天，按同一业务事实对齐，不重复记账"}] },
+
+    { id:"BF-0308", title:"销售 · 门店零售", ok:true,
+      flows:[{s:"银行流水",a:12000,st:"g",note:"3/8 收款 12,000"},
+             {s:"数电发票",a:12000,st:"g",note:"3/8 开票 12,000"},
+             {s:"内部凭证",a:12000,st:"g",note:"3/8 入账，附件齐全"},
+             {s:"纳税申报",a:12000,st:"g",note:"已归集 12,000"}],
+      flags:[{t:"g",txt:"四流一致，业务事实可核验"}] },
+
+    { id:"BF-0315", title:"销售 · 团购订单", ok:false,
+      flows:[{s:"银行流水",a:5600,st:"g",note:"3/15 收款 5,600"},
+             {s:"数电发票",a:5600,st:"g",note:"3/16 开票 5,600"},
+             {s:"内部凭证",a:5600,st:"g",note:"3/15 入账"},
+             {s:"纳税申报",a:0,st:"r",note:"未归集"}],
+      flags:[{t:"r",txt:"申报缺口：这笔收入没进申报表，存在少报风险，直接标红"}] },
+
+    { id:"BF-0320", title:"采购 · 设备一台", ok:false, needReview:true,
+      flows:[{s:"银行流水",a:-3000,st:"g",note:"3/20 付款 3,000"},
+             {s:"数电发票",a:3200,st:"r",note:"3/21 开票 3,200"},
+             {s:"内部凭证",a:3000,st:"y",note:"3/20 入账 3,000"},
+             {s:"纳税申报",a:3200,st:"y",note:"按 3,200 归集"}],
+      flags:[{t:"r",txt:"金额差 200 元：不硬猜，挂起等人工确认"}] }
+  ];
+
+  var loaded = false, matched = false, reviewed = false;
+  var frame = document.querySelector('.pd-frame');
+  if(!frame) return;
+  var paneBtns = frame.querySelectorAll('.pd-tab');
+  var panes = frame.querySelectorAll('.pd-pane');
+
+  function go(n){
+    for(var i=0;i<panes.length;i++){
+      panes[i].classList.toggle('on', panes[i].getAttribute('data-pane') === String(n));
+    }
+    for(var j=0;j<paneBtns.length;j++){
+      paneBtns[j].classList.toggle('on', paneBtns[j].getAttribute('data-go') === String(n));
+    }
+  }
+  for(var k=0;k<paneBtns.length;k++){
+    paneBtns[k].addEventListener('click', function(){ go(this.getAttribute('data-go')); });
+  }
+
+  /* ===== 面板 1 ===== */
+  var srcs = frame.querySelectorAll('.pd-src');
+  var loadBtn = frame.querySelector('#pd-load');
+  var mergeBtn = frame.querySelector('#pd-merge');
+
+  loadBtn.addEventListener('click', function(){
+    if(loaded) return;
+    loaded = true;
+    loadBtn.disabled = true;
+    for(var i=0;i<srcs.length;i++){
+      (function(i){
+        setTimeout(function(){
+          srcs[i].classList.add('on');
+          srcs[i].querySelector('.pd-sstate').textContent = "✓ 已载入";
+          if(i === srcs.length - 1){
+            mergeBtn.disabled = false;
+            loadBtn.textContent = "四表已就绪";
+          }
+        }, 260 * (i + 1));
+      })(i);
+    }
+  });
+
+  mergeBtn.addEventListener('click', function(){
+    if(matched) return;
+    mergeBtn.disabled = true;
+    mergeBtn.textContent = "同源匹配中…";
+    setTimeout(function(){
+      matched = true;
+      renderFacts();
+      mergeBtn.textContent = "⚡ 一键同源";
+      mergeBtn.disabled = false;
+      go(2);
+    }, 850);
+  });
+
+  /* ===== 面板 2 ===== */
+  function fmt(n){
+    return (n < 0 ? "−" : "") + Math.abs(n).toLocaleString("zh-CN");
+  }
+  function renderFacts(){
+    var warn = 0, i;
+    for(i=0;i<FACTS.length;i++){ if(!FACTS[i].ok) warn++; }
+    frame.querySelector('#pd-chips').innerHTML =
+      '<span class="pd-chip c">识别业务事实 ' + FACTS.length + ' 笔</span>' +
+      '<span class="pd-chip r">需处理 ' + warn + ' 笔</span>' +
+      '<span class="pd-chip g">四流对齐 ' + (FACTS.length - warn) + ' 笔</span>';
+
+    var html = "";
+    for(i=0;i<FACTS.length;i++){
+      var f = FACTS[i], badge;
+      if(f.ok) badge = '<span class="pd-badge ok">✓ 已对齐</span>';
+      else if(f.needReview && reviewed) badge = '<span class="pd-badge done">已人工复核</span>';
+      else badge = '<span class="pd-badge warn">需处理</span>';
+
+      html += '<div class="pd-fact">';
+      html += '<div class="pd-fhead"><span class="pd-ftitle">' + f.title + '</span>' +
+              '<span class="pd-fid">' + f.id + '</span>' + badge + '</div>';
+      for(var j=0;j<f.flows.length;j++){
+        var r = f.flows[j];
+        html += '<div class="pd-flow"><span class="pd-dot ' + r.st + '"></span>' +
+                '<span class="pd-fsrc">' + r.s + '</span>' +
+                '<span class="pd-famt">' + fmt(r.a) + '</span>' +
+                '<span class="pd-fnote">' + r.note + '</span></div>';
+      }
+      html += '<div class="pd-flags">';
+      for(var m=0;m<f.flags.length;m++){
+        var g = f.flags[m];
+        var label = g.t === "r" ? "预警" : (g.t === "y" ? "提示" : "通过");
+        html += '<div class="pd-flag"><span class="pd-tag ' + g.t + '">' + label + '</span><span>' + g.txt + '</span></div>';
+      }
+      html += '</div>';
+      if(f.needReview){
+        if(reviewed){
+          html += '<span class="pd-done-note">✓ 人工确认：差额 200 元系运费补开，未改原始凭证，记录人 · 复核时间已留痕（演示）</span>';
+        }else{
+          html += '<button class="pd-review" type="button" id="pd-review">人工确认此差异（演示终审）</button>';
+        }
+      }
+      html += '</div>';
+    }
+    frame.querySelector('#pd-facts').innerHTML = html;
+    var rv = frame.querySelector('#pd-review');
+    if(rv){ rv.addEventListener('click', function(){ reviewed = true; renderFacts(); }); }
+  }
+
+  /* ===== 面板 3 ===== */
+  var sales = frame.querySelector('#pd-sales'), cost = frame.querySelector('#pd-cost');
+  function calc(){
+    var s = +sales.value, c = +cost.value;
+    frame.querySelector('#pd-sales-v').textContent = s.toLocaleString("zh-CN") + " 元";
+    frame.querySelector('#pd-cost-v').textContent = c.toLocaleString("zh-CN") + " 元";
+
+    var vat = s <= 100000 ? 0 : Math.round(s * 0.01);
+    var sur = Math.round(vat * 0.06);
+    var profit = s - c;
+    var iit = profit > 0 ? Math.round(profit * 0.05) : 0;
+    var cash = s - c - vat - sur - iit;
+
+    frame.querySelector('#pd-vat').textContent = vat.toLocaleString("zh-CN") + " 元";
+    frame.querySelector('#pd-vat').className = "v" + (vat > 0 ? " red" : " green");
+    frame.querySelector('#pd-sur').textContent = sur.toLocaleString("zh-CN") + " 元";
+    frame.querySelector('#pd-iit').textContent = iit.toLocaleString("zh-CN") + " 元";
+    var cashEl = frame.querySelector('#pd-cash');
+    cashEl.textContent = cash.toLocaleString("zh-CN") + " 元";
+    cashEl.className = "v" + (cash < 0 ? " red" : "");
+
+    var pct = Math.min(100, s / 200000 * 100);
+    sales.style.background = "linear-gradient(90deg,#3ed2ff 0%,#93eaff " + pct + "%,rgba(120,190,255,.18) " + pct + "%)";
+    cost.style.background = "linear-gradient(90deg,#3ed2ff 0%,#93eaff " + (c / 150000 * 100) + "%,rgba(120,190,255,.18) " + (c / 150000 * 100) + "%)";
+
+    var fill = frame.querySelector('#pd-fill');
+    fill.style.width = Math.min(100, s / 200000 * 100) + "%";
+    fill.className = "pd-fill" + (s > 100000 ? " over" : "");
+
+    var box = frame.querySelector('#pd-alert');
+    if(s > 100000){
+      box.className = "pd-alert r";
+      box.textContent = "⚠ 已越过月 10 万免税线，增值税按全额计征 " + vat.toLocaleString("zh-CN") + " 元。若压回 10 万以内，这一笔就不用缴——开票与收款节奏值得提前排。";
+    }else if(s > 90000){
+      box.className = "pd-alert y";
+      box.textContent = "⚠ 距免税线只剩 " + (100000 - s).toLocaleString("zh-CN") + " 元，再来一笔就可能越线，提前留意。";
+    }else{
+      box.className = "pd-alert g";
+      box.textContent = "✓ 仍在免税线内，本月增值税为零（示意规则）。";
+    }
+  }
+  sales.addEventListener('input', calc);
+  cost.addEventListener('input', calc);
+  calc();
+})();
+</script>
+<script>
+/* ===== 段末不落单字：最后一行不足 3 字时，把末尾几字锁成不断行 ===== */
+(function(){
+  var busy = false;
+  function glyphs(el){
+    var r = document.createRange(), w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), pts = [];
+    while(w.nextNode()){
+      var n = w.currentNode;
+      for(var i = 0; i < n.data.length; i++){
+        r.setStart(n, i); r.setEnd(n, i + 1);
+        var b = r.getBoundingClientRect();
+        if(!b.width && !b.height) continue;
+        pts.push([b.top, n.data.charAt(i)]);
+      }
+    }
+    if(!pts.length) return 0;
+    var max = 0;
+    for(var j = 0; j < pts.length; j++){ if(pts[j][0] > max) max = pts[j][0]; }
+    var c = 0;
+    for(var k = 0; k < pts.length; k++){ if(Math.abs(pts[k][0] - max) < 2) c++; }
+    return c;
+  }
+  function unwrap(el){
+    var spans = el.querySelectorAll('span.nb-auto');
+    for(var i = 0; i < spans.length; i++){
+      spans[i].parentNode.replaceChild(document.createTextNode(spans[i].textContent), spans[i]);
+    }
+    el.normalize();
+  }
+  function wrapTail(el, n){
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    var span = document.createElement('span');
+    span.className = 'nb-auto';
+    span.style.whiteSpace = 'nowrap';
+    el.appendChild(span);
+    var need = n;
+    for(var i = nodes.length - 1; i >= 0 && need > 0; i--){
+      var node = nodes[i], txt = node.data;
+      if(!txt.length) continue;
+      var take = Math.min(need, txt.length);
+      var moved = (take === txt.length) ? node : node.splitText(txt.length - take);
+      span.insertBefore(moved, span.firstChild);
+      need -= take;
+    }
+    if(!span.firstChild) span.parentNode.removeChild(span);
+  }
+  function fix(){
+    var ps = document.querySelectorAll('main p');
+    for(var i = 0; i < ps.length; i++){
+      var el = ps[i];
+      if(el.textContent.replace(/\s/g, '').length < 24) continue;
+      unwrap(el);
+      if(el.getBoundingClientRect().height < 20) continue;
+      var g = glyphs(el);
+      for(var n = 3; n <= 9 && g > 0 && g < 3; n++){
+        unwrap(el);
+        wrapTail(el, n);
+        g = glyphs(el);
+      }
+    }
+  }
+  function run(){
+    if(busy) return;
+    busy = true;
+    requestAnimationFrame(function(){
+      try{ fix(); }catch(e){}
+      busy = false;
+    });
+  }
+  window.addEventListener('load', run);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(run); }
+  var t = null;
+  window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(run, 160); });
+  run();
+})();
+</script>
+</body>
+</html>
