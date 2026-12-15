@@ -364,6 +364,84 @@
   body[data-theme="light"] footer span{color:#66899c}
   @media(max-width:600px){.theme-toggle{top:10px;right:10px;padding:8px 11px}}
 
+
+  /* ---------- 主题最终调整 ---------- */
+  /* 深色模式：首屏恢复初版深蓝效果，以下内容保持液态玻璃 */
+  body:not([data-theme="light"]) .hero{min-height:0;background:transparent}
+  body:not([data-theme="light"]) .hero img{min-height:0;height:auto;object-fit:initial;filter:none}
+  body:not([data-theme="light"]) .hero-mask{
+    background:linear-gradient(180deg,rgba(5,10,21,.15) 0%,rgba(5,10,21,0) 40%,rgba(5,10,21,.55) 78%,#050a15 100%)
+  }
+  body:not([data-theme="light"]) .hero-tag{bottom:60px}
+  /* 浅色模式：纸黄色主题 */
+  body[data-theme="light"]{
+    color:#4d3b28;
+    background:
+      radial-gradient(760px 420px at 12% -5%,rgba(255,250,219,.9),transparent 70%),
+      radial-gradient(680px 520px at 94% 18%,rgba(231,209,157,.42),transparent 72%),
+      repeating-linear-gradient(0deg,rgba(120,92,42,.025) 0,rgba(120,92,42,.025) 1px,transparent 1px,transparent 5px),
+      #f2e7c5;
+  }
+  body[data-theme="light"] .wrap{
+    background:
+      linear-gradient(145deg,rgba(255,253,235,.72),rgba(247,237,204,.72)),
+      #f4e9c9;
+    box-shadow:0 0 90px rgba(130,99,45,.18);
+  }
+  body[data-theme="light"] .wrap:before{
+    opacity:.13;background-image:radial-gradient(rgba(125,94,43,.3) .55px,transparent .55px);background-size:21px 21px
+  }
+  body[data-theme="light"] .hero{background:#b99d6d}
+  body[data-theme="light"] .hero img{filter:saturate(.68) sepia(.13) brightness(1.04) contrast(.91)}
+  body[data-theme="light"] .hero-mask{
+    background:linear-gradient(180deg,rgba(84,60,30,.04),rgba(84,60,30,.08) 34%,rgba(73,49,22,.38) 76%,#f2e7c5 100%)
+  }
+  body[data-theme="light"] .hero-tag .pill{
+    color:#5e4528;background:rgba(255,248,216,.64);border-color:rgba(133,101,49,.32);
+    box-shadow:inset 0 1px rgba(255,255,255,.8),0 8px 25px rgba(105,77,30,.12)
+  }
+  body[data-theme="light"] .hero-tag .sub{color:#795d36;text-shadow:0 1px 8px rgba(255,248,216,.9)}
+  body[data-theme="light"] .h h2,body[data-theme="light"] .job h3,body[data-theme="light"] .who .nm,body[data-theme="light"] .advisor .nm,body[data-theme="light"] .cc .v,body[data-theme="light"] .pd-ftitle{color:#4d3822}
+  body[data-theme="light"] .h .en,body[data-theme="light"] .job .meta,body[data-theme="light"] .who .cls,body[data-theme="light"] .advisor .role,body[data-theme="light"] .dim,body[data-theme="light"] .pd-lead{color:#8a704d}
+  body[data-theme="light"] .h:after{background:linear-gradient(90deg,#b98b42,transparent)}
+  body[data-theme="light"] .h .star{color:#b77b17;text-shadow:0 0 12px rgba(188,132,26,.3)}
+  body[data-theme="light"] p,body[data-theme="light"] .job li,body[data-theme="light"] .advisor p{color:#604a2d}
+  body[data-theme="light"] .job,body[data-theme="light"] .team,body[data-theme="light"] .advisor,body[data-theme="light"] .cc,body[data-theme="light"] .pd-frame{
+    background:linear-gradient(145deg,rgba(255,252,230,.78),rgba(246,232,190,.62));
+    border-color:rgba(145,108,52,.28);
+    box-shadow:inset 0 1px rgba(255,255,255,.85),inset 0 -1px rgba(126,87,29,.06),0 18px 45px -30px rgba(113,78,27,.36)
+  }
+  body[data-theme="light"] .job:hover,body[data-theme="light"] .advisor:hover,body[data-theme="light"] .cc:hover{
+    background:linear-gradient(145deg,rgba(255,254,239,.9),rgba(246,226,170,.72));
+    border-color:rgba(174,126,46,.52);box-shadow:inset 0 1px rgba(255,255,255,.95),0 22px 45px -28px rgba(143,99,28,.34)
+  }
+  body[data-theme="light"] .row:hover{background:rgba(187,143,65,.1)}
+  body[data-theme="light"] .av{
+    color:#76501e;background:linear-gradient(145deg,rgba(255,252,226,.88),rgba(224,190,113,.35));
+    border-color:rgba(148,107,41,.28);box-shadow:inset 0 1px rgba(255,255,255,.9),0 0 0 4px rgba(183,137,48,.06)
+  }
+  body[data-theme="light"] .duty,body[data-theme="light"] .tags span,body[data-theme="light"] .job h3 em{
+    color:#86601f;background:rgba(213,173,83,.13);border-color:rgba(164,119,41,.3)
+  }
+  body[data-theme="light"] .pd-bar,body[data-theme="light"] .pd-foot{background:rgba(245,231,190,.55);color:#806745}
+  body[data-theme="light"] .pd-tab,body[data-theme="light"] .pd-btn.ghost{
+    color:#745a37;background:rgba(255,250,224,.56);border-color:rgba(148,109,49,.25)
+  }
+  body[data-theme="light"] .pd-tab.on,body[data-theme="light"] .pd-btn.main{
+    color:#4d3518;background:linear-gradient(135deg,#fff6c7,#edc978 52%,#dba84d);
+    box-shadow:inset 0 1px rgba(255,255,255,.9),0 10px 25px -15px rgba(164,111,22,.55)
+  }
+  body[data-theme="light"] .pd-src,body[data-theme="light"] .pd-fact,body[data-theme="light"] .pd-metric{
+    background:rgba(255,250,225,.55);border-color:rgba(148,109,49,.22);box-shadow:inset 0 1px rgba(255,255,255,.75)
+  }
+  body[data-theme="light"] .pd-src.on{background:rgba(103,159,112,.13);border-color:rgba(90,139,93,.45)}
+  body[data-theme="light"] .theme-toggle{
+    color:#654a29;background:rgba(255,247,213,.72);border-color:rgba(142,104,44,.3);
+    box-shadow:inset 0 1px rgba(255,255,255,.9),0 10px 28px rgba(106,75,26,.14)
+  }
+  body[data-theme="light"] footer{border-top-color:rgba(137,99,38,.22)}
+  body[data-theme="light"] footer span{color:#927751}
+
 </style>
 </head>
 <body><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"><span class="icon">☼</span><span class="label">浅色模式</span></button>
