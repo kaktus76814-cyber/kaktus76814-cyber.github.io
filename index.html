@@ -495,6 +495,18 @@
   body[data-theme="light"] .pd-fill.over{background:linear-gradient(90deg,#d58c45,#c96855)}
   body[data-theme="light"] .pd-mark{background:rgba(153,105,21,.72)}
 
+
+  /* ---------- 可拖动圆形主题按钮 ---------- */
+  .theme-toggle{
+    width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;
+    cursor:grab;touch-action:none;user-select:none;
+  }
+  .theme-toggle:active{cursor:grabbing}
+  .theme-toggle .label{display:none}
+  .theme-toggle .icon{font-size:20px;line-height:1}
+  .theme-toggle.dragging{transition:none;transform:scale(1.08);box-shadow:inset 0 1px rgba(255,255,255,.55),0 14px 34px rgba(0,0,0,.28)}
+  body[data-theme="light"] .theme-toggle{background:rgba(255,247,213,.82)}
+
 </style>
 </head>
 <body><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"><span class="icon">☼</span><span class="label">浅色模式</span></button>
@@ -940,6 +952,61 @@
   setTheme(saved==='light'?'light':'dark',false);
   btn.addEventListener('click',function(){
     setTheme(document.body.getAttribute('data-theme')==='light'?'dark':'light',true);
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  if(!btn)return;
+  var saved=localStorage.getItem('theme-toggle-position');
+  if(saved){
+    try{
+      var p=JSON.parse(saved);
+      if(Number.isFinite(p.x)&&Number.isFinite(p.y)){
+        btn.style.left=p.x+'px';btn.style.top=p.y+'px';btn.style.right='auto';
+      }
+    }catch(e){}
+  }
+  var dragging=false,moved=false,startX=0,startY=0,startLeft=0,startTop=0;
+  function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+  btn.addEventListener('pointerdown',function(e){
+    if(e.button!==undefined&&e.button!==0)return;
+    var r=btn.getBoundingClientRect();
+    dragging=true;moved=false;startX=e.clientX;startY=e.clientY;
+    startLeft=r.left;startTop=r.top;
+    btn.classList.add('dragging');btn.setPointerCapture&&btn.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  btn.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    var x=clamp(startLeft+e.clientX-startX,6,window.innerWidth-btn.offsetWidth-6);
+    var y=clamp(startTop+e.clientY-startY,6,window.innerHeight-btn.offsetHeight-6);
+    if(Math.abs(e.clientX-startX)>3||Math.abs(e.clientY-startY)>3)moved=true;
+    btn.style.left=x+'px';btn.style.top=y+'px';btn.style.right='auto';
+  });
+  function end(e){
+    if(!dragging)return;
+    dragging=false;btn.classList.remove('dragging');
+    if(moved){
+      var r=btn.getBoundingClientRect();
+      localStorage.setItem('theme-toggle-position',JSON.stringify({x:r.left,y:r.top}));
+      btn.dataset.justDragged='1';
+      setTimeout(function(){delete btn.dataset.justDragged},80);
+    }
+  }
+  btn.addEventListener('pointerup',end);btn.addEventListener('pointercancel',end);
+  btn.addEventListener('click',function(e){
+    if(btn.dataset.justDragged==='1'){e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+  window.addEventListener('resize',function(){
+    var r=btn.getBoundingClientRect();
+    var x=clamp(r.left,6,window.innerWidth-btn.offsetWidth-6);
+    var y=clamp(r.top,6,window.innerHeight-btn.offsetHeight-6);
+    btn.style.left=x+'px';btn.style.top=y+'px';btn.style.right='auto';
+    localStorage.setItem('theme-toggle-position',JSON.stringify({x:x,y:y}));
   });
 })();
 </script>
