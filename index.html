@@ -979,7 +979,7 @@
     if(save)localStorage.setItem('site-theme',theme);
   }
   var saved=localStorage.getItem('site-theme');
-  setTheme(saved==='light'?'light':'dark',false);
+  setTheme(saved==='dark'?'dark':'light',false);
   btn.addEventListener('click',function(){
     setTheme(document.body.getAttribute('data-theme')==='light'?'dark':'light',true);
   });
