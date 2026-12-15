@@ -255,6 +255,64 @@
   footer{margin-top:54px;padding-bottom:12px}
   @media(max-width:600px){.hero,.hero img{min-height:390px}section{margin-top:42px}}
 
+
+  /* ---------- Liquid Glass 质感 ---------- */
+  :root{
+    --deep:#07111f;--ink:#0b1c31;--cyan:#9cecff;--cyan-dim:#5ca9c8;
+    --txt:#f5fbff;--txt-2:#b8ccda;--card:rgba(255,255,255,.105);
+    --line:rgba(255,255,255,.25);--glass-blur:18px;
+  }
+  body{
+    background:
+      radial-gradient(560px 420px at 8% 4%,rgba(113,224,255,.26),transparent 68%),
+      radial-gradient(520px 440px at 94% 26%,rgba(168,124,255,.22),transparent 70%),
+      radial-gradient(620px 520px at 50% 82%,rgba(53,142,255,.18),transparent 72%),
+      #050b16;
+  }
+  .wrap{
+    background:
+      linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.015) 35%,rgba(126,199,255,.07)),
+      radial-gradient(120% 80% at 50% 0%,#173b5c 0%,#0b1b31 42%,#050b16 100%);
+    box-shadow:0 0 100px rgba(95,210,255,.14);
+  }
+  .wrap:before{opacity:.09;background-size:26px 26px}
+  .hero{min-height:455px;background:linear-gradient(135deg,#153653,#0a1729)}
+  .hero img{min-height:455px;object-fit:cover;filter:saturate(.82) contrast(.94) brightness(.88)}
+  .hero-mask{background:linear-gradient(180deg,rgba(6,18,32,.08),rgba(6,18,32,.02) 34%,rgba(5,12,24,.58) 78%,#07111f 100%)}
+  .hero-tag .pill,.job,.team,.advisor,.cc,.pd-frame{
+    background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.055) 42%,rgba(104,207,255,.07));
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:inset 0 1px rgba(255,255,255,.42),inset 0 -1px rgba(0,0,0,.12),0 18px 45px -30px rgba(0,0,0,.9);
+    backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+  }
+  .hero-tag .pill{box-shadow:inset 0 1px rgba(255,255,255,.45),0 8px 30px rgba(0,0,0,.2)}
+  main{padding-left:17px;padding-right:17px}
+  section{margin-top:46px}
+  .h{padding-bottom:10px}
+  .h:after{height:1px;width:74px;background:linear-gradient(90deg,rgba(177,240,255,.9),rgba(177,240,255,0))}
+  .h h2{font-weight:600;letter-spacing:.02em}
+  .h .star{color:#fff2aa;text-shadow:0 0 18px rgba(255,240,170,.7)}
+  p{color:#edf7fc}
+  .job,.team,.advisor,.cc,.pd-frame{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease,background .3s ease}
+  .job:hover,.advisor:hover,.cc:hover{
+    transform:translateY(-4px) scale(1.006);
+    border-color:rgba(193,244,255,.6);
+    background:linear-gradient(135deg,rgba(255,255,255,.23),rgba(255,255,255,.075));
+    box-shadow:inset 0 1px rgba(255,255,255,.55),0 24px 50px -30px rgba(76,203,255,.45)
+  }
+  .row:hover{background:rgba(255,255,255,.09)}
+  .av{background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(74,178,230,.16));border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px rgba(255,255,255,.48),0 0 0 4px rgba(177,239,255,.06)}
+  .duty,.tags span,.job h3 em{background:rgba(174,235,255,.1);border-color:rgba(194,243,255,.3);color:#c9f3ff}
+  .pd-bar,.pd-foot{background:rgba(3,14,29,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .pd-tab,.pd-btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.2)}
+  .pd-tab.on,.pd-btn.main{background:linear-gradient(135deg,#d8fbff,#74d8f5 48%,#73a9ff);box-shadow:inset 0 1px rgba(255,255,255,.7),0 10px 25px -15px rgba(104,219,255,.9)}
+  .pd-src,.pd-fact,.pd-metric{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px rgba(255,255,255,.14)}
+  .pd-src.on{background:rgba(105,235,196,.12);border-color:rgba(155,255,223,.5)}
+  .pd-btn.main:hover,.pd-tab:hover{filter:brightness(1.06);transform:translateY(-2px)}
+  footer{border-top-color:rgba(255,255,255,.16)}
+  @media(max-width:600px){.hero,.hero img{min-height:410px}}
+
 </style>
 </head>
 <body>
