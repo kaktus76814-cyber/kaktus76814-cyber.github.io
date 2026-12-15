@@ -217,6 +217,44 @@
   .pd-metric .v.green{color:#4fe0a8}
   .pd-foot{padding:9px 14px;font-size:10px;line-height:1.75;color:#5f819f;
     background:rgba(5,13,24,.6);border-top:1px solid rgba(120,190,255,.1)}
+
+  /* ---------- 视觉升级覆盖层 ---------- */
+  :root{
+    --deep:#030711;--ink:#071426;--cyan:#65ddff;--cyan-dim:#2389b5;
+    --txt:#eef7ff;--txt-2:#a8bdd2;--card:rgba(255,255,255,.065);
+    --line:rgba(130,205,255,.22);--glow:rgba(62,210,255,.18);
+  }
+  html{scroll-behavior:smooth;background:var(--deep)}
+  body{background:radial-gradient(900px 420px at 50% -100px,rgba(36,117,180,.26),transparent 70%),linear-gradient(180deg,#061226 0%,#030711 42%,#02050c 100%)}
+  .wrap{position:relative;overflow:hidden;box-shadow:0 0 90px rgba(27,126,190,.12)}
+  .wrap:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(rgba(160,220,255,.35) .6px,transparent .6px);background-size:18px 18px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+  .hero{min-height:430px;background:#071a31}
+  .hero img{min-height:430px;object-fit:cover;object-position:center}
+  .hero-mask{background:linear-gradient(180deg,rgba(3,8,18,.05),rgba(3,8,18,.08) 35%,rgba(3,8,18,.72) 82%,#030711 100%),linear-gradient(90deg,rgba(0,0,0,.22),transparent 45%,rgba(0,0,0,.18))}
+  .hero-tag{bottom:42px}
+  .hero-tag .pill{color:#d9f5ff;border-color:rgba(145,225,255,.45);background:rgba(4,20,39,.58);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+  .hero-tag .sub{color:#a6d2ed;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  main{position:relative;z-index:1;padding-left:18px;padding-right:18px}
+  section{margin-top:48px}
+  .h{position:relative;padding-bottom:8px;margin-bottom:18px}
+  .h:after{content:"";position:absolute;left:0;bottom:0;width:54px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+  .h .star{color:#ffe07a;text-shadow:0 0 14px rgba(255,215,94,.45)}
+  .h h2{font-size:22px}
+  p{font-size:15.5px;line-height:1.9}
+  .job,.team,.advisor,.cc{border-color:rgba(130,205,255,.24);box-shadow:0 14px 34px -26px rgba(0,0,0,.9),inset 0 1px rgba(255,255,255,.045);transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+  .job:hover,.advisor:hover,.cc:hover{transform:translateY(-3px);border-color:rgba(101,221,255,.58);background:rgba(90,190,235,.09);box-shadow:0 18px 38px -24px var(--glow),inset 0 1px rgba(255,255,255,.08)}
+  .job{padding:18px 17px 15px;margin-bottom:14px}
+  .job h3{font-size:17px}.job li{line-height:1.7}
+  .row{padding:15px 16px;transition:background .2s ease}.row:hover{background:rgba(101,221,255,.07)}
+  .av{box-shadow:0 0 0 4px rgba(62,210,255,.045)}
+  .cc{padding:14px 17px}.cc .v{color:#f3fbff}
+  .pd-frame{border-color:rgba(130,205,255,.3);box-shadow:0 28px 70px -38px rgba(0,0,0,.98),0 0 35px rgba(62,210,255,.06)}
+  .pd-tab{transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+  .pd-tab:hover{transform:translateY(-1px);border-color:rgba(101,221,255,.46);color:#dff7ff}
+  .pd-btn.main{box-shadow:0 8px 20px -12px rgba(101,221,255,.95)}.pd-btn.main:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  footer{margin-top:54px;padding-bottom:12px}
+  @media(max-width:600px){.hero,.hero img{min-height:390px}section{margin-top:42px}}
+
 </style>
 </head>
 <body>
