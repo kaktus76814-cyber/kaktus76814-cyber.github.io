@@ -537,6 +537,25 @@
     #intro>p{padding:17px 15px 16px;font-size:14.5px}
   }
 
+
+  /* ---------- 浅色模式：对账卡片底部统一暖色 ---------- */
+  body[data-theme="light"] .pd-flags{
+    background:rgba(245,226,178,.5);
+    border-top-color:rgba(148,109,49,.18);
+  }
+  body[data-theme="light"] .pd-fact{
+    overflow:hidden;
+    background:linear-gradient(145deg,rgba(255,252,230,.7),rgba(246,232,190,.55));
+  }
+  body[data-theme="light"] .pd-fhead,
+  body[data-theme="light"] .pd-flow{
+    border-color:rgba(148,109,49,.16);
+  }
+  body[data-theme="light"] .pd-review,
+  body[data-theme="light"] .pd-done-note{
+    background:rgba(235,201,119,.22);
+  }
+
 </style>
 </head>
 <body><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"><span class="icon">☼</span><span class="label">浅色模式</span></button>
