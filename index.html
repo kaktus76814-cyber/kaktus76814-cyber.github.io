@@ -595,6 +595,15 @@
     #jobs .job:after{right:13px;bottom:12px;width:42px;height:42px;font-size:22px}
   }
 
+
+  /* 运营师图标下移，避免与编号重合 */
+  #jobs .job:nth-child(4):after{bottom:5px}
+  #jobs .job:nth-child(4):before{bottom:17px}
+  @media(max-width:420px){
+    #jobs .job:nth-child(4):after{bottom:4px}
+    #jobs .job:nth-child(4):before{bottom:15px}
+  }
+
 </style>
 </head>
 <body><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"><span class="icon">☼</span><span class="label">浅色模式</span></button>
