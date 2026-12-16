@@ -604,6 +604,12 @@
     #jobs .job:nth-child(4):before{bottom:15px}
   }
 
+
+  /* ---------- 团队头像 ---------- */
+  .av{overflow:hidden;position:relative;padding:0}
+  .av img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  body[data-theme="light"] .av img{filter:saturate(.92) contrast(.96)}
+
 </style>
 </head>
 <body><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"><span class="icon">☼</span><span class="label">浅色模式</span></button>
@@ -665,11 +671,11 @@
     <section id="team">
       <div class="h"><span class="star">★</span><h2>团队成员</h2><span class="en">Team</span></div>
       <div class="team">
-        <div class="row"><span class="av">田</span><div class="who"><span class="nm">田镜松</span><span class="cls">会计学院 · 26财务三班</span></div><span class="duty">财务战略</span></div>
-        <div class="row"><span class="av">李</span><div class="who"><span class="nm">李诗琪</span><span class="cls">会计学院 · 26会计二班</span></div><span class="duty">财税规则</span></div>
-        <div class="row"><span class="av">姜</span><div class="who"><span class="nm">姜宜辰</span><span class="cls">会计学院 · 26会计四班</span></div><span class="duty">产品技术</span></div>
-        <div class="row"><span class="av">谢</span><div class="who"><span class="nm">谢婷轩</span><span class="cls">经济学院 · 26经统二班</span></div><span class="duty">市场运营</span></div>
-        <div class="row"><span class="av">赵</span><div class="who"><span class="nm">赵贾艺奇</span><span class="cls">金融学院 · 26金融四班</span></div><span class="duty">数据合规</span></div>
+        <div class="row"><span class="av"><img src="assets/team-1.jpg" alt="田镜松团队头像" loading="lazy"></span><div class="who"><span class="nm">田镜松</span><span class="cls">会计学院 · 26财务三班</span></div><span class="duty">财务战略</span></div>
+        <div class="row"><span class="av"><img src="assets/team-2.jpg" alt="李镜松团队头像" loading="lazy"></span><div class="who"><span class="nm">李诗琪</span><span class="cls">会计学院 · 26会计二班</span></div><span class="duty">财税规则</span></div>
+        <div class="row"><span class="av"><img src="assets/team-3.jpg" alt="姜镜松团队头像" loading="lazy"></span><div class="who"><span class="nm">姜宜辰</span><span class="cls">会计学院 · 26会计四班</span></div><span class="duty">产品技术</span></div>
+        <div class="row"><span class="av"><img src="assets/team-4.jpg" alt="谢镜松团队头像" loading="lazy"></span><div class="who"><span class="nm">谢婷轩</span><span class="cls">经济学院 · 26经统二班</span></div><span class="duty">市场运营</span></div>
+        <div class="row"><span class="av"><img src="assets/team-5.jpg" alt="赵镜松团队头像" loading="lazy"></span><div class="who"><span class="nm">赵贾艺奇</span><span class="cls">金融学院 · 26金融四班</span></div><span class="duty">数据合规</span></div>
       </div>
     </section>
 
