@@ -610,6 +610,12 @@
   .av img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
   body[data-theme="light"] .av img{filter:saturate(.92) contrast(.96)}
 
+
+  /* 项目介绍合并为单一信息框 */
+  #intro>p{padding:22px 20px 21px;line-height:1.95}
+  #intro>p br+br{display:block;content:"";margin-top:4px}
+  @media(max-width:420px){#intro>p{padding:18px 16px 17px;line-height:1.9}}
+
 </style>
 </head>
 <body><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"><span class="icon">☼</span><span class="label">浅色模式</span></button>
@@ -630,8 +636,7 @@
     <!-- ===== 项目介绍 ===== -->
     <section id="intro">
       <div class="h"><span class="star">★</span><h2>项目介绍</h2><span class="en">About</span></div>
-      <p>一账知微是重财创新创业训练计划预孵化项目，由学生团队自营，做小微企业的智慧财税中枢。项目不重复建设财税一体化系统，也不做票据识别，而是补齐企业侧数据同源这一中间层：把银行流水、数电发票、内部凭证与纳税申报表四路数据统一接入，经字段映射与口径校准还原为同一条“业务事实”，再向外输出合规数据准备、同源比对与经营推演三类结果。</p>
-      <p>系统由多源归集、同源引擎、财税智能体、合规数据资产与经营沙盘五层构成，创新点为数据同源、政策反向推演与数字沙盘推演三处；AI 只参与异常识别与依据解释，结论全程留痕，人工终审。项目目前已进入原型打磨阶段，尚未上线运营。</p>
+      <p>一账知微是重庆财经学院创新创业训练计划预孵化项目，由学生团队自营，做小微企业的智慧财税中枢。<br><br>项目聚焦财税数据痛点，主打一次录入，四流同源。针对同一项业务存在银行流水、数电发票、内部凭证、纳税申报表四套不同口径账目，数据难以贯通、人工核对繁琐易错的问题。通过统一业务事实与字段映射，实现合规数据准备、同源比对预警、经营推演分析，依托 AI 辅助 + 人工终审，让多源账目口径统一、可追溯核验，打造面向小微企业的智慧财税解决方案。</p>
     </section>
 
     <!-- ===== 招聘要求 ===== -->
